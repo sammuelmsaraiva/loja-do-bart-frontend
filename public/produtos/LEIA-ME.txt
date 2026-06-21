@@ -1,0 +1,12 @@
+Coloque aqui as fotos dos produtos (formato .jpg, .jpeg, .png ou .webp).
+
+Como usar:
+
+1. Salve a foto aqui, ex: public/produtos/iphone-15-pro.jpg
+2. Abra lib/data.ts, encontre o produto correspondente (ex: iphone-15-pro-128)
+3. Adicione a linha: imagem: '/produtos/iphone-15-pro.jpg',
+
+Se um produto não tiver o campo "imagem", ele continua mostrando o ícone
+de linha como reserva — então pode trocar as fotos aos poucos, sem pressa.
+
+Dica de tamanho: fotos quadradas (ex: 800x800px) cortam melhor no card.
