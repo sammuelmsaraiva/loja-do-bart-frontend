@@ -1,63 +1,45 @@
-# Loja do Bart — Site institucional
-
-Frontend completo em Next.js 14 + TypeScript + Tailwind + Framer Motion.
-
-## O que já funciona
-
-- Hero, Destaques, Catálogo (com busca, filtro por categoria/marca/preço),
-  Assistência Técnica (com slider antes/depois interativo), Sobre, Depoimentos
-  e Contato.
-- Todo botão de produto e de orçamento já abre o WhatsApp com a mensagem
-  preenchida automaticamente.
-- SEO básico: metatags, Open Graph, sitemap.xml, robots.txt e dados
-  estruturados (schema.org) para loja.
-- Responsivo, com foco visível no teclado e respeito a "redução de
-  movimento" do sistema.
-
-## Antes de publicar — edite isto primeiro
-
-Abra `lib/config.ts` e troque pelos dados reais da loja:
-
-- `telefoneWhats`: seu número com DDI 55 + DDD + número, só números.
-- `instagram`, `facebook`, `email`, `enderecoTexto`.
-- `googleMapsEmbed`: pegue o link de "Incorporar mapa" do Google Maps na
-  localização real da loja e cole aqui.
-
-Os produtos de exemplo estão em `lib/data.ts` — troque por preço, modelo e
-descrição reais. Cada produto pode ter uma foto real: salve a imagem em
-`public/produtos/` e adicione o campo `imagem: '/produtos/nome-do-arquivo.jpg'`
-no produto correspondente (veja `public/produtos/LEIA-ME.txt`). Produtos sem
-esse campo continuam mostrando o ícone de linha como reserva.
-
-**Sobre a logo**: a imagem que você enviou tem uma marca de água repetida
-(parece prévia de site de criação de logo, não o arquivo final). Funciona
-para teste, mas antes de publicar de verdade vale substituir
-`public/logo.png` pelo arquivo original sem marca de água, em alta
-resolução — senão a marca de água aparece no site ao vivo.
-
-## Rodando localmente
-
-```bash
+🐾 Loja do Bart — Site Institucional
+Bem-vindo ao repositório da Loja do Bart! Este é um site institucional moderno, rápido e totalmente responsivo, construído com o que há de melhor no ecossistema web atual para garantir uma excelente experiência de usuário e um ótimo ranqueamento no Google.
+🛠️ Tech Stack
+Framework: Next.js 14 (App Router)
+Linguagem: TypeScript
+Estilização: Tailwind CSS
+Animações: Framer Motion
+🚀 O que o projeto já faz?
+O site já está com a estrutura principal 100% funcional e conta com:
+Páginas e Seções: Hero, Destaques, Sobre Nós, Depoimentos, Contato e uma página de Assistência Técnica com um slider interativo de "Antes/Depois" (perfeito para mostrar reparos!).
+Catálogo Completo: Sistema de busca e filtros inteligentes por categoria, marca e preço.
+Foco em Conversão: Qualquer botão de produto ou solicitação de orçamento já abre o WhatsApp direto, com uma mensagem personalizada preenchida automaticamente.
+SEO de Ponta: Já configurado com MetaTags, Open Graph (para redes sociais), sitemap.xml, robots.txt e dados estruturados (schema.org) para o Google entender que é uma loja.
+Acessibilidade: Design totalmente responsivo, suporte a navegação por teclado e respeito à preferência de "redução de movimento" do sistema do usuário.
+⚙️ Configurações Iniciais (Antes de publicar)
+Para colocar o site no ar com a cara do cliente, você só precisa ajustar dois arquivos:
+1. Dados de Contato e Redes Sociais
+Abra o arquivo lib/config.ts e insira as informações reais da loja:
+telefoneWhats: O número no formato 55 + DDD + Número (apenas números).
+instagram, facebook e email.
+googleMapsEmbed: Vá no Google Maps, busque o endereço da loja, clique em "Compartilhar" > "Incorporar mapa" e cole o link gerado aqui.
+2. Produtos e Imagens
+Os produtos de teste estão em lib/data.ts. Substitua-os pelos modelos, preços e descrições reais.
+Como adicionar fotos: Salve a imagem em public/produtos/ e adicione o caminho no arquivo de dados: imagem: '/produtos/nome-do-arquivo.jpg'.
+Dica: Se um produto ficar sem imagem, o site exibe um ícone elegante como placeholder automaticamente. (Dê uma olhada em public/produtos/LEIA-ME.txt para mais detalhes).
+⚠️ Nota importante sobre a Logo:
+A imagem atual em public/logo.png está com uma marca d'água repetida (daquelas ferramentas de preview de logo). Ela funciona bem para testes, mas lembre-se de substituí-la pelo arquivo original em alta resolução antes de colocar o site oficialmente no ar!
+💻 Como rodar o projeto localmente
+Para subir o projeto na sua máquina, siga o padrão do Node:
+Bash
+# Instale as dependências
 npm install
+
+# Rode o servidor de desenvolvimento
 npm run dev
-```
-
-Abra http://localhost:3000
-
-## Publicando gratuitamente (Vercel)
-
-1. Crie uma conta em vercel.com (pode entrar com GitHub).
-2. Suba esta pasta para um repositório no GitHub (ou use `vercel` via CLI:
-   `npx vercel`).
-3. Na Vercel, clique em "Add New Project", selecione o repositório e
-   clique em "Deploy". Não precisa configurar nada — o projeto já está
-   pronto para build automático.
-4. Em poucos minutos você recebe uma URL gratuita
-   (ex: `loja-do-bart.vercel.app`). Se já tiver um domínio próprio, dá para
-   conectar nas configurações do projeto, em "Domains".
-
-## Próximos passos
-
-O back-end (painel administrativo para cadastrar produtos, banco de dados,
-autenticação) ainda não está incluído nesta entrega — fica para a próxima
-etapa.
+Pronto! Agora é só abrir http://localhost:3000 no seu navegador.
+☁️ Como publicar gratuitamente (Vercel)
+O projeto foi otimizado para a Vercel, então o deploy é feito em poucos cliques:
+Crie uma conta em vercel.com (dá para conectar com seu GitHub).
+Suba esta pasta para um repositório no seu GitHub (ou use a CLI da Vercel via npx vercel).
+Na Vercel, clique em "Add New Project", selecione o repositório deste projeto e clique em "Deploy".
+Não precisa mexer em nenhuma configuração de build. Em menos de 2 minutos você terá uma URL gratuita (ex: loja-do-bart.vercel.app).
+Nota: Se o cliente já tiver um domínio próprio (ex: www.lojadobart.com.br), é super simples de conectar direto na aba "Domains" dentro das configurações do projeto na Vercel.
+🔮 Próximos Passos
+Esta entrega foca 100% na experiência institucional e do cliente (Frontend). O Back-end (painel administrativo para cadastrar produtos direto pelo site, banco de dados e controle de estoque) está planejado para a próxima etapa de desenvolvimento! 🚀
