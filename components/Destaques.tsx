@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { PhoneIcon, EarbudsIcon, ScreenIcon } from './icons/BrandIcons';
+import Spotlight from './fx/Spotlight';
 
 const cards = [
   {
@@ -35,7 +36,22 @@ export default function Destaques() {
   return (
     <section id="destaques" className="bg-ink py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid sm:grid-cols-3 gap-5">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6 }}
+          className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest2 text-gold-bright">O que fazemos</span>
+            <h2 className="mt-2 max-w-xl font-display text-3xl text-bone sm:text-5xl">Três motivos para vir até o Bart.</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-bone-muted">
+            Venda, acessórios e conserto no mesmo lugar, com o mesmo cuidado do primeiro contato até a garantia.
+          </p>
+        </motion.div>
+        <div className="grid sm:grid-cols-3 gap-5 [perspective:1200px]">
           {cards.map((c, i) => {
             const Icon = c.icon;
             return (
@@ -46,8 +62,9 @@ export default function Destaques() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft transition-all hover:border-gold/40 hover:-translate-y-1"
+                className="group block"
               >
+                <Spotlight className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft transition-colors group-hover:border-gold/40">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
                     src={c.imagem}
@@ -63,9 +80,10 @@ export default function Destaques() {
                   <h3 className="font-display text-xl text-bone">{c.titulo}</h3>
                   <p className="mt-2 flex-1 text-sm text-bone-muted leading-relaxed">{c.texto}</p>
                   <span className="mt-6 inline-flex font-mono text-xs text-gold-dim group-hover:text-gold-bright transition-colors">
-                    Explorar →
+                    Explorar <span className="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
+                </Spotlight>
               </motion.a>
             );
           })}

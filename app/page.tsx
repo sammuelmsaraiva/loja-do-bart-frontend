@@ -9,6 +9,12 @@ import Depoimentos from '@/components/Depoimentos';
 import Contato from '@/components/Contato';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
+import FaixaMarcas from '@/components/FaixaMarcas';
+import Manifesto from '@/components/Manifesto';
+import VitrineCategorias from '@/components/VitrineCategorias';
+import DicaDoBart from '@/components/bart/DicaDoBart';
+import BartDescendo from '@/components/bart/BartDescendo';
+import ScrollProgress from '@/components/fx/ScrollProgress';
 import { siteConfig } from '@/lib/config';
 
 const jsonLd = {
@@ -34,12 +40,17 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />
+        <FaixaMarcas />
         <Destaques />
+        <Manifesto />
+        <VitrineCategorias />
         <Catalogo />
         <VitrineCapinhas />
+        <DicaDoBart />
         <AssistenciaTecnica />
         <Sobre />
         <Depoimentos />
@@ -47,6 +58,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <BartDescendo />
     </>
   );
 }

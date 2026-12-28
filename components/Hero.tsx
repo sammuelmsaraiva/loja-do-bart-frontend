@@ -1,119 +1,156 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type Variants } from 'framer-motion';
+import { ArrowRight, BadgeCheck, MessageCircle, ShieldCheck, Truck } from 'lucide-react';
 import { linkWhatsApp } from '@/lib/config';
-import Image from 'next/image';
-import { PhoneIcon, EarbudsIcon } from './icons/BrandIcons';
-import { produtos, type Categoria } from '@/lib/data';
+import HeroOrbit from './HeroOrbit';
+import { BartRosto } from './bart/BartMascote';
 
-function precoMinimo(categoria: Categoria) {
-  const menor = Math.min(...produtos.filter((p) => p.categoria === categoria).map((p) => p.preco));
-  return menor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-}
+const trust = [
+  { icon: BadgeCheck, texto: 'Aparelhos originais' },
+  { icon: ShieldCheck, texto: 'Garantia por escrito' },
+  { icon: Truck, texto: 'Entrega no mesmo dia' },
+];
 
-const trust = ['Aparelhos originais', 'Garantia por escrito', 'Entrega no mesmo dia'];
+const grupo: Variants = { show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } };
+const sobe: Variants = {
+  hidden: { opacity: 0, y: 18, filter: 'blur(6px)' },
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
 
 export default function Hero() {
+  const reduzir = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 18 });
+  const sy = useSpring(my, { stiffness: 60, damping: 18 });
+  const giroX = useTransform(sy, [-0.5, 0.5], [7, -7]);
+  const giroY = useTransform(sx, [-0.5, 0.5], [-9, 9]);
+
+  function mover(e: React.MouseEvent<HTMLElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--hx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--hy', `${e.clientY - r.top}px`);
+    if (!reduzir) {
+      mx.set((e.clientX - r.left) / r.width - 0.5);
+      my.set((e.clientY - r.top) / r.height - 0.5);
+    }
+  }
+
   return (
-    <section id="topo" className="relative overflow-hidden bg-ink bg-grain pt-32 pb-24 lg:pt-40 lg:pb-32">
+    <section
+      id="topo"
+      onMouseMove={mover}
+      onMouseLeave={() => {
+        mx.set(0);
+        my.set(0);
+      }}
+      className="relative overflow-hidden bg-ink bg-grain pt-32 pb-24 lg:pt-40 lg:pb-32"
+    >
       <div className="absolute inset-0 bg-radial-fade pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
+        style={{ background: 'radial-gradient(600px circle at var(--hx, 70%) var(--hy, 40%), rgba(217,166,54,0.10), transparent 60%)' }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-[1.05fr_0.95fr] gap-16 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="font-mono text-xs uppercase tracking-widest2 text-gold-bright">
-            Teresina · PI
-          </span>
+        <motion.div initial="hidden" animate="show" variants={grupo}>
+          <motion.a
+            variants={sobe}
+            href="#sobre"
+            className="inline-flex items-center gap-2.5 rounded-full border border-gold/25 bg-gold/[0.06] py-1 pl-1 pr-4 text-xs text-bone-muted transition-colors hover:border-gold/50"
+          >
+            <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-ink-raised ring-1 ring-gold/40">
+              <BartRosto className="h-6 w-6" />
+            </span>
+            <span>
+              <span className="text-bone">Loja do Bart</span>
+              <span className="mx-1.5 text-gold/60">·</span>
+              Teresina, PI
+            </span>
+          </motion.a>
 
-          <h1 className="font-display text-bone mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4rem] font-medium">
-            Seu próximo
-            <br />
-            smartphone está
-            <br />
-            <span className="text-gold-bright">aqui.</span>
+          <h1 className="font-display text-bone mt-7 text-[2.5rem] leading-[1.04] tracking-[-0.02em] sm:text-[3.4rem] lg:text-[clamp(3rem,4.3vw,4.1rem)] font-medium">
+            <motion.span variants={sobe} className="inline-block sm:block">
+              O smartphone certo,
+            </motion.span>{' '}
+            <motion.span variants={sobe} className="inline-block sm:block">
+              com a garantia
+            </motion.span>
+            <motion.span
+              variants={sobe}
+              className="block bg-gradient-to-r from-gold-bright via-gold to-gold-dim bg-clip-text pb-1 text-transparent"
+            >
+              de quem entende.
+            </motion.span>
           </h1>
 
-          <p className="mt-6 max-w-md text-base sm:text-lg text-bone-muted">
-            Venda de celulares, acessórios e assistência técnica especializada — com
-            transparência do orçamento à garantia.
-          </p>
+          <motion.p variants={sobe} className="mt-7 max-w-lg text-base leading-relaxed sm:text-lg text-bone-muted">
+            iPhone, Samsung e Xiaomi novos e seminovos, acessórios selecionados e assistência
+            técnica especializada, com orçamento claro do início ao fim.
+          </motion.p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <motion.div variants={sobe} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="#catalogo"
-              className="inline-flex items-center rounded-full bg-gold text-ink px-7 py-3.5 text-sm font-medium hover:bg-gold-bright transition-colors"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-ink shadow-[0_10px_40px_-12px_rgba(217,166,54,0.7)] transition-all hover:bg-gold-bright hover:shadow-[0_14px_50px_-12px_rgba(240,200,104,0.8)]"
             >
               Ver catálogo
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href={linkWhatsApp('Olá, gostaria de solicitar um orçamento.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full border border-ink-line px-7 py-3.5 text-sm font-medium text-bone hover:border-gold/50 hover:text-gold-bright transition-colors"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-bone"
             >
-              Solicitar orçamento
-            </a>
-          </div>
-
-          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3">
-            {trust.map((t, i) => (
-              <span key={t} className="flex items-center gap-3 font-mono text-xs text-bone-muted">
-                {i > 0 && <span className="hidden sm:inline text-ink-line">/</span>}
-                {t}
+              <MessageCircle className="h-4 w-4 text-gold-bright" />
+              <span className="relative">
+                Solicitar orçamento
+                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold-bright transition-transform duration-300 group-hover:scale-x-100" />
               </span>
+            </a>
+          </motion.div>
+
+          <motion.ul
+            variants={sobe}
+            className="mt-14 grid max-w-lg grid-cols-1 gap-4 border-t border-ink-line pt-7 sm:grid-cols-3 sm:gap-6"
+          >
+            {trust.map(({ icon: Icon, texto }) => (
+              <li key={texto} className="flex items-center gap-3 text-sm text-bone-muted">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gold/[0.06]">
+                  <Icon className="h-4 w-4 text-gold-bright" strokeWidth={1.75} />
+                </span>
+                <span className="leading-snug">{texto}</span>
+              </li>
             ))}
-          </div>
+          </motion.ul>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+          style={{ rotateX: giroX, rotateY: giroY, transformPerspective: 1000 }}
           className="relative mx-auto aspect-square w-full max-w-md"
         >
           <div className="absolute inset-0 rounded-full bg-gold/10 blur-3xl" />
 
           <div className="absolute inset-0 rounded-full border border-gold/25 [animation:spin_38s_linear_infinite]">
             {Array.from({ length: 36 }).map((_, i) => (
-              <span
-                key={i}
-                className="absolute left-1/2 top-1/2 h-2 w-px bg-gold/40 origin-bottom"
-                style={{ transform: `rotate(${i * 10}deg) translateY(-49%)` }}
-              />
+              <span key={i} className="absolute inset-0" style={{ transform: `rotate(${i * 10}deg)` }}>
+                <span className="absolute left-1/2 top-0 h-2 w-px -translate-x-1/2 bg-gold/40" />
+              </span>
             ))}
           </div>
 
           <div className="absolute inset-[10%] rounded-full border border-ink-line bg-ink-soft/60" />
 
-          <div className="absolute inset-[12%] rounded-full border border-gold/30 p-2">
-            <div className="relative h-full w-full overflow-hidden rounded-full border border-ink-line">
-              <Image
-                src="/site/hero.webp"
-                alt="Cliente segurando um iPhone com capinha laranja"
-                fill
-                priority
-                sizes="(min-width: 1024px) 360px, 70vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
-            </div>
-          </div>
+          <div className="absolute inset-[22%] rounded-full border border-gold/30" />
 
-          <div className="absolute bottom-[8%] left-0 sm:-left-4 flex items-center gap-3 rounded-2xl border border-gold/30 bg-ink/85 backdrop-blur-md px-4 py-3">
-            <PhoneIcon className="h-7 w-7 text-gold-bright" />
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-bone-muted">iPhone a partir de</p>
-              <p className="font-mono text-base text-gold-bright">{precoMinimo('iPhone')}</p>
-            </div>
-          </div>
+          <HeroOrbit />
 
-          <div className="absolute top-[10%] right-0 sm:-right-2 flex items-center gap-3 rounded-2xl border border-ink-line bg-ink/85 backdrop-blur-md px-4 py-3">
-            <EarbudsIcon className="h-6 w-6 text-gold-bright" />
-            <p className="text-xs text-bone">Capinhas, películas<br /><span className="text-bone-muted">e acessórios</span></p>
-          </div>
         </motion.div>
       </div>
     </section>

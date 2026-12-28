@@ -33,13 +33,64 @@ export function WatchIcon({ className }: IconProps) {
   );
 }
 
+// Par de fones no estilo "bolinha + haste" (tipo AirPods).
 export function EarbudsIcon({ className }: IconProps) {
+  const bud = 'M20 20.4V33a1.8 1.8 0 0 0 3.6 0V16.5A5.8 5.8 0 1 0 20 20.4Z';
   return (
     <svg viewBox="0 0 48 48" className={className} {...base}>
-      <path d="M16 17v9a4 4 0 0 0 8 0v-3" />
-      <rect x="14.5" y="11" width="7" height="9" rx="3.2" />
-      <path d="M32 17v9a4 4 0 0 1-8 0v-3" />
-      <rect x="26.5" y="11" width="7" height="9" rx="3.2" />
+      <g transform="translate(-4 0)">
+        <path d={bud} />
+        <circle cx="16.4" cy="14.6" r="1.1" fill="currentColor" stroke="none" />
+      </g>
+      <g transform="matrix(-1 0 0 1 52 0)">
+        <path d={bud} />
+        <circle cx="16.4" cy="14.6" r="1.1" fill="currentColor" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
+export function UserIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base}>
+      <circle cx="24" cy="17" r="7" />
+      <path d="M11 39c1.6-7 6.6-11 13-11s11.4 4 13 11" />
+    </svg>
+  );
+}
+
+// Capinha: traseira do celular com o recorte da câmera.
+export function CaseIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base}>
+      <rect x="13" y="5" width="22" height="38" rx="5" />
+      <rect x="16.5" y="8.5" width="9" height="9" rx="2.5" />
+      <circle cx="19.5" cy="11.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="22.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+// Película: tela com reflexo do vidro.
+export function ScreenProtectorIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base}>
+      <rect x="13" y="5" width="22" height="38" rx="4" />
+      <path d="M18 22l9-9" />
+      <path d="M18 29l14-14" />
+      <path d="M24 30l8-8" />
+    </svg>
+  );
+}
+
+// Acessórios: carregador de tomada com cabo.
+export function ChargerIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base}>
+      <path d="M19 6v6" />
+      <path d="M29 6v6" />
+      <rect x="14" y="12" width="20" height="16" rx="4" />
+      <path d="M24 28v5a6 6 0 0 0 6 6h6" />
     </svg>
   );
 }

@@ -72,3 +72,15 @@ body {
   background-image: radial-gradient(circle at 1px 1px, rgba(244, 241, 232, 0.035) 1px, transparent 0);
   background-size: 22px 22px;
 }
+
+/* Aceno do mascote */
+@keyframes bart-aceno {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-16deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-12deg); }
+  80% { transform: rotate(4deg); }
+}
+.bart-aceno {
+  animation: bart-aceno 2.4s ease-in-out infinite;
+}
