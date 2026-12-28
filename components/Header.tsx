@@ -8,6 +8,7 @@ import { linkWhatsApp } from '@/lib/config';
 const NAV = [
   { label: 'Destaques', href: '#destaques' },
   { label: 'Catálogo', href: '#catalogo' },
+  { label: 'Capinhas', href: '#capinhas' },
   { label: 'Assistência', href: '#assistencia' },
   { label: 'Sobre', href: '#sobre' },
   { label: 'Avaliações', href: '#avaliacoes' },

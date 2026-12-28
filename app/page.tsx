@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Destaques from '@/components/Destaques';
 import Catalogo from '@/components/Catalogo';
+import VitrineCapinhas from '@/components/VitrineCapinhas';
 import AssistenciaTecnica from '@/components/AssistenciaTecnica';
 import Sobre from '@/components/Sobre';
 import Depoimentos from '@/components/Depoimentos';
@@ -23,7 +24,7 @@ const jsonLd = {
   },
   telephone: `+${siteConfig.telefoneWhats}`,
   url: 'https://lojadobart.com.br',
-  sameAs: [siteConfig.instagram, siteConfig.facebook],
+  sameAs: [siteConfig.instagram, siteConfig.facebook].filter(Boolean),
 };
 
 export default function Home() {
@@ -38,6 +39,7 @@ export default function Home() {
         <Hero />
         <Destaques />
         <Catalogo />
+        <VitrineCapinhas />
         <AssistenciaTecnica />
         <Sobre />
         <Depoimentos />

@@ -2,7 +2,14 @@
 
 import { motion } from 'framer-motion';
 import { linkWhatsApp } from '@/lib/config';
-import { PhoneIcon, WatchIcon, EarbudsIcon } from './icons/BrandIcons';
+import Image from 'next/image';
+import { PhoneIcon, EarbudsIcon } from './icons/BrandIcons';
+import { produtos, type Categoria } from '@/lib/data';
+
+function precoMinimo(categoria: Categoria) {
+  const menor = Math.min(...produtos.filter((p) => p.categoria === categoria).map((p) => p.preco));
+  return menor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+}
 
 const trust = ['Aparelhos originais', 'Garantia por escrito', 'Entrega no mesmo dia'];
 
@@ -81,12 +88,31 @@ export default function Hero() {
 
           <div className="absolute inset-[10%] rounded-full border border-ink-line bg-ink-soft/60" />
 
-          <div className="absolute inset-[22%] rounded-full border border-gold/30 flex items-center justify-center">
-            <div className="grid grid-cols-2 gap-6 text-gold-bright">
-              <WatchIcon className="h-10 w-10 sm:h-12 sm:w-12" />
-              <PhoneIcon className="h-10 w-10 sm:h-12 sm:w-12" />
-              <EarbudsIcon className="h-10 w-10 sm:h-12 sm:w-12 col-span-2 justify-self-center" />
+          <div className="absolute inset-[12%] rounded-full border border-gold/30 p-2">
+            <div className="relative h-full w-full overflow-hidden rounded-full border border-ink-line">
+              <Image
+                src="/site/hero.webp"
+                alt="Cliente segurando um iPhone com capinha laranja"
+                fill
+                priority
+                sizes="(min-width: 1024px) 360px, 70vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
             </div>
+          </div>
+
+          <div className="absolute bottom-[8%] left-0 sm:-left-4 flex items-center gap-3 rounded-2xl border border-gold/30 bg-ink/85 backdrop-blur-md px-4 py-3">
+            <PhoneIcon className="h-7 w-7 text-gold-bright" />
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-bone-muted">iPhone a partir de</p>
+              <p className="font-mono text-base text-gold-bright">{precoMinimo('iPhone')}</p>
+            </div>
+          </div>
+
+          <div className="absolute top-[10%] right-0 sm:-right-2 flex items-center gap-3 rounded-2xl border border-ink-line bg-ink/85 backdrop-blur-md px-4 py-3">
+            <EarbudsIcon className="h-6 w-6 text-gold-bright" />
+            <p className="text-xs text-bone">Capinhas, películas<br /><span className="text-bone-muted">e acessórios</span></p>
           </div>
         </motion.div>
       </div>

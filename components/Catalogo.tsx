@@ -1,18 +1,19 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X } from 'lucide-react';
-import { produtos, categorias, marcas, type Categoria } from '@/lib/data';
+import { produtos, categorias, marcas, parcelamento, type Categoria } from '@/lib/data';
 import { categoriaIcon } from './icons/BrandIcons';
 import { linkWhatsApp } from '@/lib/config';
 
 const FAIXAS = [
   { label: 'Todos os preços', min: 0, max: Infinity },
-  { label: 'Até R$ 1.500', min: 0, max: 1500 },
-  { label: 'R$ 1.500 – R$ 3.000', min: 1500, max: 3000 },
-  { label: 'Acima de R$ 3.000', min: 3000, max: Infinity },
+  { label: 'Até R$ 200', min: 0, max: 200 },
+  { label: 'R$ 200 – R$ 2.000', min: 200, max: 2000 },
+  { label: 'R$ 2.000 – R$ 5.000', min: 2000, max: 5000 },
+  { label: 'Acima de R$ 5.000', min: 5000, max: Infinity },
 ];
 
 function formatBRL(v: number) {
@@ -25,10 +26,25 @@ export default function Catalogo() {
   const [marca, setMarca] = useState<string>('Todas');
   const [faixa, setFaixa] = useState(0);
 
+  // Outras seções (ex: vitrine de capinhas) podem pedir para abrir o catálogo já filtrado.
+  useEffect(() => {
+    const onFiltrar = (e: Event) => {
+      const cat = (e as CustomEvent<Categoria>).detail;
+      if (!categorias.includes(cat)) return;
+      setBusca('');
+      setMarca('Todas');
+      setFaixa(0);
+      setCategoria(cat);
+    };
+    window.addEventListener('filtrar-categoria', onFiltrar);
+    return () => window.removeEventListener('filtrar-categoria', onFiltrar);
+  }, []);
+
   const filtrados = useMemo(() => {
     const f = FAIXAS[faixa];
     return produtos.filter((p) => {
-      const matchBusca = p.nome.toLowerCase().includes(busca.toLowerCase());
+      const termo = busca.toLowerCase().trim();
+      const matchBusca = `${p.nome} ${p.categoria} ${p.marca}`.toLowerCase().includes(termo);
       const matchCategoria = categoria === 'Todas' || p.categoria === categoria;
       const matchMarca = marca === 'Todas' || p.marca === marca;
       const matchFaixa = p.preco >= f.min && p.preco <= f.max;
@@ -63,7 +79,7 @@ export default function Catalogo() {
             <input
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar por modelo (ex: iPhone, Galaxy...)"
+              placeholder="Buscar (ex: iPhone 15, Galaxy, capinha...)"
               className="w-full rounded-full bg-ink-soft border border-ink-line pl-11 pr-4 py-3 text-sm text-bone placeholder:text-bone-muted/70 focus:border-gold/50"
             />
           </div>
@@ -132,7 +148,8 @@ export default function Catalogo() {
         </div>
 
         <p className="font-mono text-xs text-bone-muted mb-6">
-          {filtrados.length} {filtrados.length === 1 ? 'aparelho encontrado' : 'aparelhos encontrados'}
+          {filtrados.length} {filtrados.length === 1 ? 'produto encontrado' : 'produtos encontrados'}
+          <span className="text-bone-muted/60"> · Imagens ilustrativas. Preços sujeitos a alteração.</span>
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -147,28 +164,29 @@ export default function Catalogo() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.25 }}
-                  className="group flex flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 hover:border-gold/40 transition-colors"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft hover:border-gold/40 transition-colors"
                 >
-                  <div className="flex items-start justify-between">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-ink border border-ink-line text-gold-bright overflow-hidden">
-                      {p.imagem ? (
-                        <Image
-                          src={p.imagem}
-                          alt={p.nome}
-                          width={64}
-                          height={64}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <Icon className="h-8 w-8" />
-                      )}
-                    </div>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-gold-dim border border-gold/25 rounded-full px-2.5 py-1">
+                  <div className="relative aspect-[5/4] w-full overflow-hidden bg-ink border-b border-ink-line">
+                    {p.imagem ? (
+                      <Image
+                        src={p.imagem}
+                        alt={p.nome}
+                        fill
+                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-gold-bright">
+                        <Icon className="h-16 w-16" />
+                      </div>
+                    )}
+                    <span className="absolute top-3 right-3 font-mono text-[10px] uppercase tracking-wider text-gold-bright bg-ink/80 backdrop-blur-sm border border-gold/30 rounded-full px-2.5 py-1">
                       {p.estado}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg text-bone mt-5">{p.nome}</h3>
+                  <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-lg text-bone">{p.nome}</h3>
                   <p className="text-xs text-bone-muted mt-1">{p.marca} · {p.categoria}</p>
                   <p className="text-sm text-bone-muted mt-3 leading-relaxed flex-1">{p.descricao}</p>
 
@@ -181,9 +199,14 @@ export default function Catalogo() {
                   </ul>
 
                   <div className="mt-5 pt-5 border-t border-ink-line">
+                    {p.precoConsulta && (
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-bone-muted">
+                        {p.precoConsulta}
+                      </p>
+                    )}
                     <p className="font-mono text-xl text-gold-bright">{formatBRL(p.preco)}</p>
-                    {p.precoParcelado && (
-                      <p className="font-mono text-[11px] text-bone-muted">{p.precoParcelado}</p>
+                    {parcelamento(p) && (
+                      <p className="font-mono text-[11px] text-bone-muted">{parcelamento(p)}</p>
                     )}
                     <a
                       href={linkWhatsApp(`Olá, tenho interesse neste produto: ${p.nome}.`)}
@@ -193,6 +216,7 @@ export default function Catalogo() {
                     >
                       Falar no WhatsApp
                     </a>
+                  </div>
                   </div>
                 </motion.div>
               );

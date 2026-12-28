@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { servicos } from '@/lib/data';
 import { servicoIcon } from './icons/BrandIcons';
@@ -56,7 +57,7 @@ export default function AssistenciaTecnica() {
           <div>
             <h3 className="font-display text-2xl text-bone mb-2">Veja a diferença</h3>
             <p className="text-sm text-bone-muted mb-6">
-              Arraste para comparar o antes e depois de uma troca de tela real.
+              Arraste para comparar o antes e o depois de uma troca de tela.
             </p>
             <BeforeAfterSlider
               before={<PhoneIllustration cracked />}
@@ -65,6 +66,15 @@ export default function AssistenciaTecnica() {
           </div>
 
           <div>
+            <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-ink-line">
+              <Image
+                src="/site/assistencia-reparo.webp"
+                alt="Técnico abrindo um celular na bancada"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </div>
             <ol className="space-y-6">
               {etapas.map((e, i) => (
                 <li key={e.titulo} className="flex gap-5">

@@ -1,0 +1,52 @@
+// Origem e licença de cada foto do site. Gerado na montagem do catálogo.
+// Fotos do Pexels: uso livre, sem exigência de crédito (citadas aqui por transparência).
+// Fotos do Wikimedia Commons em CC BY / CC BY-SA exigem crédito ao autor: mantenha esta lista
+// publicada em /creditos enquanto as fotos estiverem no site.
+
+export type Credito = { arquivo: string; fonte: string; licenca: string; autor: string; pagina: string };
+
+export const creditos: Credito[] = [
+  {"arquivo": "/produtos/iphone-17-pro-max.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/34624326/"},
+  {"arquivo": "/produtos/iphone-17-pro.webp", "fonte": "Wikimedia Commons", "licenca": "CC0", "autor": "Olgierd Rudak", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg"},
+  {"arquivo": "/produtos/iphone-17.webp", "fonte": "Wikimedia Commons", "licenca": "CC0", "autor": "Ahmad Ali Karim", "pagina": "https://commons.wikimedia.org/wiki/File:Sage_iPhone_17.jpg"},
+  {"arquivo": "/produtos/iphone-16-pro-max.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/31059294/"},
+  {"arquivo": "/produtos/iphone-16-pro.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY-SA 4.0", "autor": "Farragutful", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_16_Pro_-_black.jpg"},
+  {"arquivo": "/produtos/iphone-16.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY 4.0", "autor": "Padgriffin", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_16_Ultramarine_Rear.png"},
+  {"arquivo": "/produtos/iphone-15-pro-max.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY-SA 4.0", "autor": "IPHONE 15", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_15_Pro_%26_iPhone_15_Pro_Max.jpg"},
+  {"arquivo": "/produtos/iphone-15-pro.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/32141312/"},
+  {"arquivo": "/produtos/iphone-15.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY-SA 4.0", "autor": "IPHONE 15", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_15_6.1%22.jpg"},
+  {"arquivo": "/produtos/iphone-14-pro-max.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/14979020/"},
+  {"arquivo": "/produtos/iphone-14-pro.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY-SA 4.0", "autor": "Ssu", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_14_Pro_-_black_(2).jpg"},
+  {"arquivo": "/produtos/iphone-14.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY-SA 4.0", "autor": "Hajoon0102", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_14_Product_Red.jpg"},
+  {"arquivo": "/produtos/iphone-13.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY-SA 4.0", "autor": "Kskhh", "pagina": "https://commons.wikimedia.org/wiki/File:IPhone_13.jpg"},
+  {"arquivo": "/produtos/galaxy-s25-ultra.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/30466740/"},
+  {"arquivo": "/produtos/galaxy-s25.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY 3.0", "autor": "可恩Ke En", "pagina": "https://commons.wikimedia.org/wiki/File:%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_(2160p_50fps_VP9-96kbit_AAC)-00.00.07.100.png"},
+  {"arquivo": "/produtos/galaxy-a55.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY 4.0", "autor": "PantheraLeo1359531", "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A40_und_Samsung_Galaxy_A15_20240529_HOF7494_RAW-Export_cens_(cropped).png"},
+  {"arquivo": "/produtos/galaxy-a16.webp", "fonte": "Wikimedia Commons", "licenca": "CC BY 4.0", "autor": "PantheraLeo1359531", "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A15_20240529_HOF7502_RAW-Export_cens.png"},
+  {"arquivo": "/produtos/redmi-note-13.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/27598326/"},
+  {"arquivo": "/produtos/redmi-note-13-pro.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/28381528/"},
+  {"arquivo": "/produtos/apple-watch-se.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/31406895/"},
+  {"arquivo": "/produtos/apple-watch-series.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/5081914/"},
+  {"arquivo": "/produtos/ipad-9.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/3205504/"},
+  {"arquivo": "/produtos/ipad-10.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/5083015/"},
+  {"arquivo": "/produtos/ipad-11.webp", "fonte": "Wikimedia Commons", "licenca": "CC0", "autor": "Olgierd Rudak", "pagina": "https://commons.wikimedia.org/wiki/File:Apple_iPad_11_gen._%26_Apple_iPhone_16_(still_in_a_box)_(2025-12-02).jpg"},
+  {"arquivo": "/produtos/airpods-pro.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/10885667/"},
+  {"arquivo": "/produtos/airpods-4.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/3921872/"},
+  {"arquivo": "/produtos/fonte-20w.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/35921904/"},
+  {"arquivo": "/produtos/cabo-usb-c.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/4195333/"},
+  {"arquivo": "/produtos/power-bank.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/8325381/"},
+  {"arquivo": "/produtos/pelicula-3d.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/7742506/"},
+  {"arquivo": "/produtos/capa-silicone.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/1670768/"},
+  {"arquivo": "/produtos/capa-transparente.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/7360460/"},
+  {"arquivo": "/produtos/capa-magsafe.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/9558788/"},
+  {"arquivo": "/produtos/capa-couro.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/18403793/"},
+  {"arquivo": "/produtos/capa-fosca.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/20718273/"},
+  {"arquivo": "/produtos/capa-estampada.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/18868637/"},
+  {"arquivo": "/produtos/capa-colorida.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/7742552/"},
+  {"arquivo": "/site/hero.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/21299877/"},
+  {"arquivo": "/site/destaque-smartphones.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/24181865/"},
+  {"arquivo": "/site/destaque-acessorios.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/374140/"},
+  {"arquivo": "/site/destaque-assistencia.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/31862953/"},
+  {"arquivo": "/site/assistencia-reparo.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/6755075/"},
+  {"arquivo": "/site/vitrine-capinhas.webp", "fonte": "Pexels", "licenca": "Licença Pexels (uso livre)", "autor": "", "pagina": "https://www.pexels.com/photo/6071018/"},
+];
