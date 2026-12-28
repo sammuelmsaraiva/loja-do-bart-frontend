@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { siteConfig } from '@/lib/config';
 
 const marqueeItems = [
@@ -35,6 +36,9 @@ export default function Footer() {
           <a href={`mailto:${siteConfig.email}`} className="hover:text-gold-bright">
             {siteConfig.email}
           </a>
+          <Link href="/creditos" className="hover:text-gold-bright">
+            Créditos das imagens
+          </Link>
           <span>© {new Date().getFullYear()} Loja do Bart. Todos os direitos reservados.</span>
         </div>
       </div>

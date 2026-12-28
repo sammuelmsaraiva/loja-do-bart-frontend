@@ -1,12 +1,15 @@
-Coloque aqui as fotos dos produtos (formato .jpg, .jpeg, .png ou .webp).
+Fotos dos produtos (formato .webp, .jpg ou .png).
 
-Como usar:
+As fotos que já estão aqui são ILUSTRATIVAS, tiradas de bancos gratuitos
+(Pexels e Wikimedia Commons). A origem e a licença de cada uma estão em
+lib/creditos.ts e aparecem na página /creditos do site.
 
-1. Salve a foto aqui, ex: public/produtos/iphone-15-pro.jpg
-2. Abra lib/data.ts, encontre o produto correspondente (ex: iphone-15-pro-128)
-3. Adicione a linha: imagem: '/produtos/iphone-15-pro.jpg',
+Para trocar por uma foto real da loja:
+1. Salve a foto aqui, ex: public/produtos/iphone-15-pro.webp
+   (pode substituir o arquivo com o mesmo nome, sem mexer em código)
+2. Se usar outro nome, abra lib/data.ts, ache o produto e ajuste
+   a linha: imagem: '/produtos/nome-do-arquivo.webp',
+3. Se a foto for sua, apague a linha correspondente em lib/creditos.ts.
 
-Se um produto não tiver o campo "imagem", ele continua mostrando o ícone
-de linha como reserva — então pode trocar as fotos aos poucos, sem pressa.
-
-Dica de tamanho: fotos quadradas (ex: 800x800px) cortam melhor no card.
+Se um produto não tiver o campo "imagem", o card mostra um ícone no lugar.
+Dica: fotos quadradas (ex: 900x900px) ficam melhores no card.
