@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import CountUp from './fx/CountUp';
 
 const stats = [
   { numero: '2+', label: 'Anos de experiência' },
@@ -45,7 +46,7 @@ export default function Sobre() {
           <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
             {stats.map((s) => (
               <div key={s.label}>
-                <p className="font-mono text-2xl sm:text-3xl text-gold-bright">{s.numero}</p>
+                <p className="font-mono text-2xl sm:text-3xl text-gold-bright"><CountUp valor={s.numero} /></p>
                 <p className="text-xs text-bone-muted mt-1 leading-snug">{s.label}</p>
               </div>
             ))}
