@@ -3,30 +3,140 @@
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X } from 'lucide-react';
-import { produtos, categorias, marcas, parcelamento, type Categoria } from '@/lib/data';
+import { ArrowLeft, ArrowRight, ChevronDown, Search, X } from 'lucide-react';
+import { produtos, categorias, marcas, type Categoria, type Produto } from '@/lib/data';
 import { categoriaIcon } from './icons/BrandIcons';
 import { linkWhatsApp } from '@/lib/config';
 
 const FAIXAS = [
   { label: 'Todos os preços', min: 0, max: Infinity },
   { label: 'Até R$ 200', min: 0, max: 200 },
-  { label: 'R$ 200 – R$ 2.000', min: 200, max: 2000 },
-  { label: 'R$ 2.000 – R$ 5.000', min: 2000, max: 5000 },
+  { label: 'R$ 200 a R$ 2.000', min: 200, max: 2000 },
+  { label: 'R$ 2.000 a R$ 5.000', min: 2000, max: 5000 },
   { label: 'Acima de R$ 5.000', min: 5000, max: Infinity },
 ];
+
+// Exemplos mostrados na seleção inicial (troque os ids para mudar a vitrine).
+const SELECAO: { categoria: Categoria; ids: string[] }[] = [
+  { categoria: 'iPhone', ids: ['iphone-17-pro-max', 'iphone-16', 'iphone-13'] },
+  { categoria: 'Samsung', ids: ['galaxy-s25-ultra', 'galaxy-a55', 'galaxy-a16'] },
+  { categoria: 'Xiaomi', ids: ['redmi-note-13-pro', 'redmi-note-13'] },
+  { categoria: 'iPad', ids: ['ipad-11', 'ipad-10', 'ipad-9'] },
+  { categoria: 'Capinhas', ids: ['capa-magsafe', 'capa-couro', 'capa-estampada'] },
+  { categoria: 'Acessórios', ids: ['airpods-pro-premium', 'kit-fonte-cabo', 'pelicula-3d'] },
+];
+
+type Aba = 'Selecao' | 'Todas' | Categoria;
+
+const totalPorCategoria = (c: Categoria) => produtos.filter((p) => p.categoria === c).length;
 
 function formatBRL(v: number) {
   return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
+function irParaCatalogo() {
+  document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function CardProduto({ p }: { p: Produto }) {
+  const Icon = categoriaIcon(p.icon);
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft transition-colors hover:border-gold/40"
+    >
+      <div className="relative aspect-[5/4] w-full overflow-hidden border-b border-ink-line bg-ink">
+        {p.imagem ? (
+          <Image
+            src={p.imagem}
+            alt={p.nome}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-gold-bright">
+            <Icon className="h-16 w-16" />
+          </div>
+        )}
+        <span className="absolute right-3 top-3 rounded-full border border-gold/30 bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-gold-bright backdrop-blur-sm">
+          {p.estado}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-bone-muted/80">
+          {p.marca === 'Diversas' ? p.categoria : `${p.marca} · ${p.categoria}`}
+        </p>
+        <h3 className="mt-1.5 font-display text-lg text-bone">{p.nome}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-bone-muted">{p.descricao}</p>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {p.specs.map((s) => (
+            <li key={s} className="rounded-full border border-ink-line px-2.5 py-1 text-[11px] text-bone-muted">
+              {s}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5 flex items-end justify-between gap-4 border-t border-ink-line pt-5">
+          <div>
+            {p.precoConsulta && (
+              <p className="text-[11px] uppercase tracking-[0.14em] text-bone-muted">{p.precoConsulta}</p>
+            )}
+            <p className="font-display text-2xl font-medium tabular-nums text-gold-bright">{formatBRL(p.preco)}</p>
+          </div>
+        </div>
+        <a
+          href={linkWhatsApp(`Olá, tenho interesse neste produto: ${p.nome}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 flex items-center justify-center rounded-full border border-gold/30 bg-gold/10 py-2.5 text-sm font-medium text-gold-bright transition-colors hover:bg-gold hover:text-ink"
+        >
+          Falar no WhatsApp
+        </a>
+      </div>
+    </motion.div>
+  );
+}
+
+function Seletor({
+  value,
+  onChange,
+  children,
+  rotulo,
+}: {
+  value: string | number;
+  onChange: (v: string) => void;
+  children: React.ReactNode;
+  rotulo: string;
+}) {
+  return (
+    <label className="relative block">
+      <span className="sr-only">{rotulo}</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full appearance-none rounded-2xl border border-ink-line bg-ink py-3 pl-4 pr-10 text-sm text-bone transition-colors hover:border-gold/30 focus:border-gold/50 lg:w-52"
+      >
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bone-muted" />
+    </label>
+  );
+}
+
 export default function Catalogo() {
   const [busca, setBusca] = useState('');
-  const [categoria, setCategoria] = useState<Categoria | 'Todas'>('Todas');
+  const [aba, setAba] = useState<Aba>('Selecao');
   const [marca, setMarca] = useState<string>('Todas');
   const [faixa, setFaixa] = useState(0);
 
-  // Outras seções (ex: vitrine de capinhas) podem pedir para abrir o catálogo já filtrado.
+  // Outras seções (vitrines) podem pedir para abrir o catálogo já filtrado.
   useEffect(() => {
     const onFiltrar = (e: Event) => {
       const cat = (e as CustomEvent<Categoria>).detail;
@@ -34,203 +144,205 @@ export default function Catalogo() {
       setBusca('');
       setMarca('Todas');
       setFaixa(0);
-      setCategoria(cat);
+      setAba(cat);
     };
     window.addEventListener('filtrar-categoria', onFiltrar);
     return () => window.removeEventListener('filtrar-categoria', onFiltrar);
   }, []);
 
+  // A seleção só aparece sem busca nem filtros; qualquer filtro mostra a lista completa.
+  const modoSelecao = aba === 'Selecao' && busca.trim() === '' && marca === 'Todas' && faixa === 0;
+
   const filtrados = useMemo(() => {
     const f = FAIXAS[faixa];
+    const termo = busca.toLowerCase().trim();
     return produtos.filter((p) => {
-      const termo = busca.toLowerCase().trim();
       const matchBusca = `${p.nome} ${p.categoria} ${p.marca}`.toLowerCase().includes(termo);
-      const matchCategoria = categoria === 'Todas' || p.categoria === categoria;
+      const matchCategoria = aba === 'Selecao' || aba === 'Todas' || p.categoria === aba;
       const matchMarca = marca === 'Todas' || p.marca === marca;
       const matchFaixa = p.preco >= f.min && p.preco <= f.max;
       return matchBusca && matchCategoria && matchMarca && matchFaixa;
     });
-  }, [busca, categoria, marca, faixa]);
+  }, [busca, aba, marca, faixa]);
 
-  const limparFiltros = () => {
+  const voltarParaSelecao = () => {
     setBusca('');
-    setCategoria('Todas');
+    setAba('Selecao');
     setMarca('Todas');
     setFaixa(0);
   };
 
-  const filtrosAtivos = categoria !== 'Todas' || marca !== 'Todas' || faixa !== 0 || busca !== '';
+  const verCategoria = (c: Aba) => {
+    setAba(c);
+    irParaCatalogo();
+  };
+
+  const abas: { id: Aba; label: string; total?: number }[] = [
+    { id: 'Selecao', label: 'Seleção' },
+    { id: 'Todas', label: 'Todos', total: produtos.length },
+    ...categorias.map((c) => ({ id: c as Aba, label: c, total: totalPorCategoria(c) })),
+  ];
 
   return (
-    <section id="catalogo" className="bg-ink py-20 lg:py-28 border-t border-ink-line">
+    <section id="catalogo" className="scroll-mt-20 border-t border-ink-line bg-ink py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="flex flex-col gap-2 mb-10">
-          <span className="font-mono text-xs uppercase tracking-widest2 text-gold-bright">
-            Catálogo
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl text-bone">
-            Encontre o aparelho certo para você
-          </h2>
+        <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest2 text-gold-bright">Catálogo</span>
+            <h2 className="mt-2 font-display text-3xl text-bone sm:text-5xl">Encontre o aparelho certo para você</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-bone-muted">
+            Uma seleção do que temos na loja. Quer ver mais? Abra a linha que te interessa e veja todos os modelos.
+          </p>
         </div>
 
-        <div className="flex flex-col gap-4 mb-10">
-          <div className="relative max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-bone-muted" />
-            <input
-              value={busca}
-              onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar (ex: iPhone 15, Galaxy, capinha...)"
-              className="w-full rounded-full bg-ink-soft border border-ink-line pl-11 pr-4 py-3 text-sm text-bone placeholder:text-bone-muted/70 focus:border-gold/50"
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setCategoria('Todas')}
-              className={`rounded-full px-4 py-2 text-xs font-mono transition-colors ${
-                categoria === 'Todas'
-                  ? 'bg-gold text-ink'
-                  : 'bg-ink-soft text-bone-muted border border-ink-line hover:border-gold/40'
-              }`}
-            >
-              Todas categorias
-            </button>
-            {categorias.map((c) => (
-              <button
-                key={c}
-                onClick={() => setCategoria(c)}
-                className={`rounded-full px-4 py-2 text-xs font-mono transition-colors ${
-                  categoria === c
-                    ? 'bg-gold text-ink'
-                    : 'bg-ink-soft text-bone-muted border border-ink-line hover:border-gold/40'
-                }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <select
-              value={marca}
-              onChange={(e) => setMarca(e.target.value)}
-              className="rounded-full bg-ink-soft border border-ink-line px-4 py-2 text-xs font-mono text-bone-muted focus:border-gold/50"
-            >
-              <option value="Todas">Todas as marcas</option>
-              {marcas.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={faixa}
-              onChange={(e) => setFaixa(Number(e.target.value))}
-              className="rounded-full bg-ink-soft border border-ink-line px-4 py-2 text-xs font-mono text-bone-muted focus:border-gold/50"
-            >
-              {FAIXAS.map((f, i) => (
-                <option key={f.label} value={i}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-
-            {filtrosAtivos && (
-              <button
-                onClick={limparFiltros}
-                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-mono text-gold-dim hover:text-gold-bright"
-              >
-                <X size={13} /> Limpar filtros
-              </button>
-            )}
-          </div>
-        </div>
-
-        <p className="font-mono text-xs text-bone-muted mb-6">
-          {filtrados.length} {filtrados.length === 1 ? 'produto encontrado' : 'produtos encontrados'}
-          <span className="text-bone-muted/60"> · Imagens ilustrativas. Preços sujeitos a alteração.</span>
-        </p>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filtrados.map((p) => {
-              const Icon = categoriaIcon(p.icon);
-              return (
-                <motion.div
-                  key={p.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft hover:border-gold/40 transition-colors"
+        {/* Painel de busca e filtros */}
+        <div className="mb-10 rounded-3xl border border-ink-line bg-ink-soft/70 p-3 sm:p-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-bone-muted" />
+              <input
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                placeholder="Buscar por modelo, marca ou acessório"
+                aria-label="Buscar produtos"
+                className="w-full rounded-2xl border border-ink-line bg-ink py-3 pl-11 pr-10 text-sm text-bone placeholder:text-bone-muted/70 transition-colors hover:border-gold/30 focus:border-gold/50"
+              />
+              {busca && (
+                <button
+                  onClick={() => setBusca('')}
+                  aria-label="Limpar busca"
+                  className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-bone-muted hover:text-bone"
                 >
-                  <div className="relative aspect-[5/4] w-full overflow-hidden bg-ink border-b border-ink-line">
-                    {p.imagem ? (
-                      <Image
-                        src={p.imagem}
-                        alt={p.nome}
-                        fill
-                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-gold-bright">
-                        <Icon className="h-16 w-16" />
-                      </div>
-                    )}
-                    <span className="absolute top-3 right-3 font-mono text-[10px] uppercase tracking-wider text-gold-bright bg-ink/80 backdrop-blur-sm border border-gold/30 rounded-full px-2.5 py-1">
-                      {p.estado}
-                    </span>
-                  </div>
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-3 lg:flex">
+              <Seletor rotulo="Marca" value={marca} onChange={setMarca}>
+                <option value="Todas">Todas as marcas</option>
+                {marcas.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </Seletor>
+              <Seletor rotulo="Faixa de preço" value={faixa} onChange={(v) => setFaixa(Number(v))}>
+                {FAIXAS.map((f, i) => (
+                  <option key={f.label} value={i}>
+                    {f.label}
+                  </option>
+                ))}
+              </Seletor>
+            </div>
+          </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-lg text-bone">{p.nome}</h3>
-                  <p className="text-xs text-bone-muted mt-1">{p.marca} · {p.categoria}</p>
-                  <p className="text-sm text-bone-muted mt-3 leading-relaxed flex-1">{p.descricao}</p>
-
-                  <ul className="mt-4 space-y-1">
-                    {p.specs.map((s) => (
-                      <li key={s} className="font-mono text-[11px] text-bone-muted/80">
-                        · {s}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 pt-5 border-t border-ink-line">
-                    {p.precoConsulta && (
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-bone-muted">
-                        {p.precoConsulta}
-                      </p>
+          <div className="mt-3 flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {abas.map((a) => {
+              const ativa = aba === a.id;
+              return (
+                <button
+                  key={a.id}
+                  onClick={() => setAba(a.id)}
+                  className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    ativa ? 'text-ink' : 'text-bone-muted hover:text-bone'
+                  }`}
+                >
+                  {ativa && (
+                    <motion.span
+                      layoutId="aba-catalogo"
+                      className="absolute inset-0 rounded-full bg-gold"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative flex items-center gap-2">
+                    {a.label}
+                    {a.total !== undefined && (
+                      <span className={`text-xs tabular-nums ${ativa ? 'text-ink/60' : 'text-bone-muted/60'}`}>{a.total}</span>
                     )}
-                    <p className="font-mono text-xl text-gold-bright">{formatBRL(p.preco)}</p>
-                    {parcelamento(p) && (
-                      <p className="font-mono text-[11px] text-bone-muted">{parcelamento(p)}</p>
-                    )}
-                    <a
-                      href={linkWhatsApp(`Olá, tenho interesse neste produto: ${p.nome}.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 flex items-center justify-center rounded-full bg-gold/10 border border-gold/30 text-gold-bright py-2.5 text-sm hover:bg-gold hover:text-ink transition-colors"
-                    >
-                      Falar no WhatsApp
-                    </a>
-                  </div>
-                  </div>
-                </motion.div>
+                  </span>
+                </button>
               );
             })}
-          </AnimatePresence>
+          </div>
         </div>
 
-        {filtrados.length === 0 && (
-          <div className="text-center py-16">
-            <p className="text-bone-muted">Nenhum aparelho encontrado com esses filtros.</p>
-            <button onClick={limparFiltros} className="mt-3 font-mono text-xs text-gold-bright underline">
-              Limpar filtros
-            </button>
+        {modoSelecao ? (
+          <div className="space-y-16">
+            {SELECAO.map(({ categoria, ids }) => {
+              const itens = ids.map((id) => produtos.find((p) => p.id === id)).filter(Boolean) as Produto[];
+              if (itens.length === 0) return null;
+              const total = totalPorCategoria(categoria);
+              return (
+                <div key={categoria}>
+                  <div className="mb-6 flex items-end justify-between gap-4 border-b border-ink-line pb-4">
+                    <div>
+                      <h3 className="font-display text-2xl text-bone sm:text-3xl">{categoria}</h3>
+                      <p className="mt-1 text-sm text-bone-muted">
+                        {total} {total === 1 ? 'opção' : 'opções'} na loja
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => verCategoria(categoria)}
+                      className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-gold/30 px-4 py-2 text-sm font-medium text-gold-bright transition-colors hover:bg-gold hover:text-ink"
+                    >
+                      Ver todos
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {itens.map((p) => (
+                      <CardProduto key={p.id} p={p} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            <div className="flex flex-col items-center gap-3 pt-2 text-center">
+              <button
+                onClick={() => verCategoria('Todas')}
+                className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-ink shadow-[0_10px_40px_-12px_rgba(217,166,54,0.7)] transition-colors hover:bg-gold-bright"
+              >
+                Ver catálogo completo ({produtos.length} produtos)
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <p className="text-xs text-bone-muted/70">Imagens ilustrativas. Preços sujeitos a alteração.</p>
+            </div>
           </div>
+        ) : (
+          <>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-bone-muted">
+                <span className="font-medium text-bone">{filtrados.length}</span>{' '}
+                {filtrados.length === 1 ? 'produto encontrado' : 'produtos encontrados'}
+                <span className="text-bone-muted/60"> · Imagens ilustrativas. Preços sujeitos a alteração.</span>
+              </p>
+              <button
+                onClick={voltarParaSelecao}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-bright hover:text-gold"
+              >
+                <ArrowLeft className="h-4 w-4" /> Voltar para a seleção
+              </button>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <AnimatePresence mode="popLayout">
+                {filtrados.map((p) => (
+                  <CardProduto key={p.id} p={p} />
+                ))}
+              </AnimatePresence>
+            </div>
+
+            {filtrados.length === 0 && (
+              <div className="py-16 text-center">
+                <p className="text-bone-muted">Nenhum produto encontrado com esses filtros.</p>
+                <button onClick={voltarParaSelecao} className="mt-3 text-sm font-medium text-gold-bright underline">
+                  Limpar filtros
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

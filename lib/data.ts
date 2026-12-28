@@ -14,7 +14,6 @@ export type Produto = {
   categoria: Categoria;
   preco: number; // preço à vista em reais
   precoConsulta?: string; // texto curto acima do preço, ex: 'A partir de'
-  precoParcelado?: string; // opcional: se ficar vazio, o site calcula o parcelamento sozinho
   descricao: string;
   specs: string[];
   estado: 'Novo' | 'Seminovo' | 'Novo ou Seminovo';
@@ -560,16 +559,6 @@ const ordemCategorias: Categoria[] = [
 export const categorias: Categoria[] = ordemCategorias.filter((c) =>
   produtos.some((p) => p.categoria === c)
 );
-
-// Parcelamento mostrado no card quando o produto não tem precoParcelado próprio.
-// Ajuste as regras (número de parcelas, juros) conforme a maquininha da loja.
-export function parcelamento(p: Produto): string | undefined {
-  if (p.precoParcelado) return p.precoParcelado;
-  const vezes = p.preco >= 1000 ? 12 : p.preco >= 300 ? 6 : p.preco >= 100 ? 3 : 0;
-  if (!vezes) return undefined;
-  const parcela = (p.preco / vezes).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  return `ou ${vezes}x de ${parcela}`;
-}
 
 export type Servico = {
   id: string;
