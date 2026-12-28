@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ChevronDown, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Info, MessageCircle, Search, X } from 'lucide-react';
 import { produtos, categorias, marcas, type Categoria, type Produto } from '@/lib/data';
 import { categoriaIcon } from './icons/BrandIcons';
 import { linkWhatsApp } from '@/lib/config';
@@ -267,6 +267,30 @@ export default function Catalogo() {
           </div>
         </div>
 
+        {/* Aviso: o catálogo online não tem tudo o que há na loja */}
+        <div className="mb-12 flex flex-col gap-4 rounded-2xl border border-gold/25 bg-gold/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex gap-3.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10">
+              <Info className="h-4 w-4 text-gold-bright" />
+            </span>
+            <div>
+              <p className="font-medium text-bone">Nem todos os produtos da loja estão no catálogo online.</p>
+              <p className="mt-1 text-sm leading-relaxed text-bone-muted">
+                Não encontrou o que procura? Fale com a gente que verificamos a disponibilidade para você.
+              </p>
+            </div>
+          </div>
+          <a
+            href={linkWhatsApp('Olá! Não encontrei no site o que procuro. Vocês têm...')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-gold-bright"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Perguntar no WhatsApp
+          </a>
+        </div>
+
         {modoSelecao ? (
           <div className="space-y-16">
             {SELECAO.map(({ categoria, ids }) => {
@@ -336,10 +360,24 @@ export default function Catalogo() {
 
             {filtrados.length === 0 && (
               <div className="py-16 text-center">
-                <p className="text-bone-muted">Nenhum produto encontrado com esses filtros.</p>
-                <button onClick={voltarParaSelecao} className="mt-3 text-sm font-medium text-gold-bright underline">
-                  Limpar filtros
-                </button>
+                <p className="text-bone-muted">Nenhum produto encontrado no catálogo online.</p>
+                <p className="mt-1 text-sm text-bone-muted/80">
+                  Pode ser que a gente tenha na loja. Pergunte pelo WhatsApp que verificamos para você.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+                  <a
+                    href={linkWhatsApp(`Olá! Procurei "${busca || 'um produto'}" no site e não encontrei. Vocês têm?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ink hover:bg-gold-bright"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Perguntar no WhatsApp
+                  </a>
+                  <button onClick={voltarParaSelecao} className="text-sm font-medium text-gold-bright underline">
+                    Limpar filtros
+                  </button>
+                </div>
               </div>
             )}
           </>
